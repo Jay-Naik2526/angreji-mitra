@@ -1,0 +1,260 @@
+function getSpeechRecognitionCtor() {
+  if (typeof window === 'undefined') return null;
+  return window.SpeechRecognition || window.webkitSpeechRecognition || null;
+}
+
+/**
+ * Feature-detect browser SpeechRecognition support.
+ * @returns {boolean}
+ */
+export function isSpeechRecognitionSupported() {
+  return Boolean(getSpeechRecognitionCtor());
+}
+
+/**
+ * Check whether the page is running in a secure context required for mic access.
+ * @returns {boolean}
+ */
+export function isSecureMicContext() {
+  if (typeof window === 'undefined') return true;
+  return window.isSecureContext !== false;
+}
+
+function extractInterimTranscript(results) {
+  if (!results) return '';
+  const parts = [];
+  for (let i = 0; i < results.length; i += 1) {
+    const item = results[i];
+    const text = item && item[0] && item[0].transcript;
+    if (typeof text === 'string' && text.trim()) {
+      parts.push(text.trim());
+    }
+  }
+  return parts.join(' ').trim();
+}
+
+function extractFinalAlternatives(results, maxAlternatives) {
+  if (!results || results.length === 0) return [];
+  const prefixParts = [];
+  let lastFinalIndex = -1;
+
+  for (let i = 0; i < results.length; i += 1) {
+    const res = results[i];
+    if (res && res.isFinal) {
+      lastFinalIndex = i;
+    }
+  }
+
+  if (lastFinalIndex === -1) return [];
+
+  for (let i = 0; i < lastFinalIndex; i += 1) {
+    const text = results[i] && results[i][0] && results[i][0].transcript;
+    if (typeof text === 'string' && text.trim()) {
+      prefixParts.push(text.trim());
+    }
+  }
+
+  const prefix = prefixParts.join(' ').trim();
+  const finalResult = results[lastFinalIndex];
+  const alternatives = [];
+  const limit = Math.min(finalResult.length, Math.max(1, maxAlternatives));
+
+  for (let i = 0; i < limit; i += 1) {
+    const text = finalResult[i] && finalResult[i].transcript;
+    if (typeof text === 'string' && text.trim()) {
+      const combined = prefix ? `${prefix} ${text.trim()}` : text.trim();
+      alternatives.push(combined);
+    }
+  }
+
+  return alternatives;
+}
+
+/**
+ * Start a single-utterance Web Speech recognition session configured for en-IN,
+ * with interim previews, automatic en-US language fallback, clean stop/finish vs abort,
+ * and timeout safeguards so the mic never gets stuck.
+ */
+export function startRecognition({
+  lang = 'en-IN',
+  maxAlternatives = 3,
+  timeoutMs = 10000,
+  onAudioStart,
+  onInterim,
+  onResult,
+  onError,
+  onEnd,
+} = {}) {
+  const RecognitionCtor = getSpeechRecognitionCtor();
+  if (!RecognitionCtor) {
+    if (typeof onError === 'function') onError('unsupported');
+    return { finish() {}, abort() {}, stop() {} };
+  }
+
+  if (!isSecureMicContext()) {
+    if (typeof onError === 'function') onError('insecure-context');
+    return { finish() {}, abort() {}, stop() {} };
+  }
+
+  let aborted = false;
+  let hasFinalResult = false;
+  let hasError = false;
+  let latestInterim = '';
+  let retriedFallbackLang = false;
+  let recognition = null;
+  let maxTimer = null;
+  let finishTimer = null;
+
+  function clearTimers() {
+    if (maxTimer !== null) {
+      clearTimeout(maxTimer);
+      maxTimer = null;
+    }
+    if (finishTimer !== null) {
+      clearTimeout(finishTimer);
+      finishTimer = null;
+    }
+  }
+
+  function finalizeFromInterimOrEnd() {
+    clearTimers();
+    if (aborted || hasError || hasFinalResult) return;
+
+    const trimmed = latestInterim.trim();
+    if (trimmed) {
+      hasFinalResult = true;
+      if (typeof onResult === 'function') {
+        onResult([trimmed]);
+      }
+      return;
+    }
+
+    hasError = true;
+    if (typeof onEnd === 'function') {
+      onEnd({ gotResult: false });
+    }
+  }
+
+  function startSession(activeLang) {
+    try {
+      recognition = new RecognitionCtor();
+      recognition.lang = activeLang;
+      recognition.interimResults = true;
+      recognition.continuous = false;
+      recognition.maxAlternatives = maxAlternatives;
+
+      recognition.onaudiostart = () => {
+        if (aborted) return;
+        if (typeof onAudioStart === 'function') {
+          onAudioStart();
+        }
+      };
+
+      recognition.onresult = (event) => {
+        if (aborted || hasFinalResult) return;
+        const interim = extractInterimTranscript(event.results);
+        if (interim) {
+          latestInterim = interim;
+          if (typeof onInterim === 'function') {
+            onInterim(interim);
+          }
+        }
+
+        const finalAlts = extractFinalAlternatives(event.results, maxAlternatives);
+        if (finalAlts.length > 0) {
+          hasFinalResult = true;
+          clearTimers();
+          if (typeof onResult === 'function') {
+            onResult(finalAlts);
+          }
+        }
+      };
+
+      recognition.onnomatch = () => {
+        if (aborted || hasFinalResult || hasError) return;
+        clearTimers();
+        hasError = true;
+        if (typeof onEnd === 'function') {
+          onEnd({ gotResult: false });
+        }
+      };
+
+      recognition.onerror = (event) => {
+        const code = event && event.error ? String(event.error) : 'unknown';
+        if (aborted) return;
+
+        if (code === 'language-not-supported' && activeLang === 'en-IN' && !retriedFallbackLang) {
+          retriedFallbackLang = true;
+          clearTimers();
+          startSession('en-US');
+          return;
+        }
+
+        if (hasFinalResult || hasError) return;
+        hasError = true;
+        clearTimers();
+        if (typeof onError === 'function') {
+          onError(code);
+        }
+      };
+
+      recognition.onend = () => {
+        clearTimers();
+        if (aborted || hasError || hasFinalResult) return;
+        finalizeFromInterimOrEnd();
+      };
+
+      if (timeoutMs > 0) {
+        maxTimer = setTimeout(() => {
+          finish();
+        }, timeoutMs);
+      }
+
+      recognition.start();
+    } catch {
+      clearTimers();
+      hasError = true;
+      if (typeof onError === 'function') onError('start-failed');
+    }
+  }
+
+  function finish() {
+    if (aborted || hasFinalResult || hasError || !recognition) return;
+    if (maxTimer !== null) {
+      clearTimeout(maxTimer);
+      maxTimer = null;
+    }
+    try {
+      recognition.stop();
+    } catch {
+      finalizeFromInterimOrEnd();
+      return;
+    }
+
+    if (finishTimer === null) {
+      finishTimer = setTimeout(() => {
+        finalizeFromInterimOrEnd();
+      }, 2500);
+    }
+  }
+
+  function abort() {
+    if (aborted) return;
+    aborted = true;
+    clearTimers();
+    if (!recognition) return;
+    try {
+      recognition.abort();
+    } catch {
+      // Ignore abort errors if session already closed.
+    }
+  }
+
+  startSession(lang);
+
+  return {
+    finish,
+    abort,
+    stop: abort,
+  };
+}

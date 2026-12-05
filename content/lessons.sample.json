@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "_note": "DRAFT written by AI. Gujarati and transliteration are NOT yet reviewed by a fluent speaker. Set reviewed=true only after checking.",
+  "lessons": [
+    {
+      "id": "greetings-1",
+      "order": 1,
+      "title": { "gu": "નમસ્તે અને ઓળખાણ", "en": "Greetings" },
+      "icon": "👋",
+      "phrases": [
+        { "id": "greetings-1-p1", "en": "Hello.", "gu": "નમસ્તે.", "guTranslit": "હેલો.", "reviewed": false },
+        { "id": "greetings-1-p2", "en": "Good morning.", "gu": "સુપ્રભાત.", "guTranslit": "ગુડ મૉર્નિંગ.", "reviewed": false },
+        { "id": "greetings-1-p3", "en": "How are you?", "gu": "તમે કેમ છો?", "guTranslit": "હાઉ આર યુ?", "reviewed": false },
+        { "id": "greetings-1-p4", "en": "I am fine, thank you.", "gu": "હું મજામાં છું, આભાર.", "guTranslit": "આઈ એમ ફાઈન, થેંક યુ.", "reviewed": false },
+        { "id": "greetings-1-p5", "en": "What is your name?", "gu": "તમારું નામ શું છે?", "guTranslit": "વૉટ ઇઝ યોર નેમ?", "reviewed": false },
+        { "id": "greetings-1-p6", "en": "My name is Meena.", "gu": "મારું નામ મીના છે.", "guTranslit": "માય નેમ ઇઝ મીના.", "note": "Replace the name with the learner's own name.", "reviewed": false },
+        { "id": "greetings-1-p7", "en": "Nice to meet you.", "gu": "તમને મળીને આનંદ થયો.", "guTranslit": "નાઇસ ટુ મીટ યુ.", "reviewed": false }
+      ]
+    },
+    {
+      "id": "shopping-1",
+      "order": 2,
+      "title": { "gu": "ખરીદી", "en": "Shopping" },
+      "icon": "🛒",
+      "phrases": [
+        { "id": "shopping-1-p1", "en": "How much is this?", "gu": "આની કિંમત કેટલી છે?", "guTranslit": "હાઉ મચ ઇઝ ધિસ?", "reviewed": false },
+        { "id": "shopping-1-p2", "en": "I want this.", "gu": "મને આ જોઈએ છે.", "guTranslit": "આઈ વૉન્ટ ધિસ.", "reviewed": false },
+        { "id": "shopping-1-p3", "en": "It is too expensive.", "gu": "આ બહુ મોંઘું છે.", "guTranslit": "ઇટ ઇઝ ટૂ એક્સપેન્સિવ.", "reviewed": false },
+        { "id": "shopping-1-p4", "en": "Can you reduce the price?", "gu": "તમે ભાવ ઓછો કરી શકો?", "guTranslit": "કેન યુ રિડ્યુસ ધ પ્રાઇસ?", "reviewed": false },
+        { "id": "shopping-1-p5", "en": "Please show me that one.", "gu": "કૃપા કરીને મને તે બતાવો.", "guTranslit": "પ્લીઝ શો મી ધેટ વન.", "reviewed": false },
+        { "id": "shopping-1-p6", "en": "I will take two.", "gu": "હું બે લઈશ.", "guTranslit": "આઈ વિલ ટેક ટૂ.", "reviewed": false }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="અંગ્રેજી મિત્ર">
+  <rect width="512" height="512" rx="112" fill="#0F6B5B" />
+  <rect x="28" y="28" width="456" height="456" rx="92" fill="none" stroke="#FAF7F2" stroke-opacity="0.22" stroke-width="8" />
+  <text
+    x="170"
+    y="310"
+    text-anchor="middle"
+    font-family="'Noto Sans Gujarati', sans-serif"
+    font-size="210"
+    font-weight="700"
+    fill="#FAF7F2"
+  >અ</text>
+  <text
+    x="355"
+    y="310"
+    text-anchor="middle"
+    font-family="system-ui, -apple-system, sans-serif"
+    font-size="185"
+    font-weight="700"
+    fill="#FEF3C7"
+  >A</text>
+</svg>

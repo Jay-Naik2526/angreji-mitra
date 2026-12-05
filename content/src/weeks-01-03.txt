@@ -1,0 +1,168 @@
+## પહેલા શબ્દો | First words
+# નમસ્તે | Greetings
+Hello. | નમસ્તે. | હેલો.
+Hi! | કેમ છો! | હાય!
+Good morning. | સુપ્રભાત. | ગુડ મૉર્નિંગ.
+Good afternoon. | શુભ બપોર. | ગુડ આફ્ટરનૂન.
+Good evening. | શુભ સાંજ. | ગુડ ઈવનિંગ.
+Good night. | શુભ રાત્રિ. | ગુડ નાઇટ.
+How are you? | તમે કેમ છો? | હાઉ આર યુ?
+I am fine. | હું મજામાં છું. | આઈ એમ ફાઈન.
+And you? | અને તમે? | એન્ડ યુ?
+Goodbye. | આવજો. | ગુડબાય.
+# મારી ઓળખાણ | About me
+My name is Meena. | મારું નામ મીના છે. | માય નેમ ઇઝ મીના. | અહીં તમારું પોતાનું નામ બોલજો.
+What is your name? | તમારું નામ શું છે? | વૉટ ઇઝ યોર નેમ?
+Nice to meet you. | તમને મળીને આનંદ થયો. | નાઇસ ટુ મીટ યુ.
+I am from Gujarat. | હું ગુજરાતથી છું. | આઈ એમ ફ્રૉમ ગુજરાત.
+I live in Ahmedabad. | હું અમદાવાદમાં રહું છું. | આઈ લિવ ઇન અમદાવાદ. | તમારા શહેરનું નામ બોલજો.
+Where are you from? | તમે ક્યાંથી છો? | વેર આર યુ ફ્રૉમ?
+I speak Gujarati. | હું ગુજરાતી બોલું છું. | આઈ સ્પીક ગુજરાતી.
+I am learning English. | હું અંગ્રેજી શીખી રહી છું. | આઈ એમ લર્નિંગ ઇંગ્લિશ.
+I am a mother. | હું એક માતા છું. | આઈ એમ અ મધર.
+I am happy to be here. | અહીં આવીને મને ખુશી થઈ. | આઈ એમ હૅપી ટુ બી હિયર.
+# આભાર અને માફી | Polite words
+Please. | કૃપા કરીને. | પ્લીઝ.
+Thank you. | આભાર. | થેંક યુ.
+Thank you very much. | તમારો ખૂબ ખૂબ આભાર. | થેંક યુ વેરી મચ.
+You are welcome. | તમારું સ્વાગત છે. | યુ આર વેલકમ.
+Sorry. | માફ કરજો. | સૉરી.
+Excuse me. | માફ કરશો. | એક્સ્ક્યુઝ મી.
+No problem. | કંઈ વાંધો નહીં. | નો પ્રૉબ્લેમ.
+Can you help me? | તમે મને મદદ કરશો? | કેન યુ હેલ્પ મી?
+It is okay. | ચાલશે, વાંધો નથી. | ઇટ ઇઝ ઓકે.
+After you. | તમે પહેલા. | આફ્ટર યુ.
+# હા, ના અને જરૂરિયાત | Yes, no and needs
+Yes. | હા. | યસ.
+No. | ના. | નો.
+I want water. | મને પાણી જોઈએ છે. | આઈ વૉન્ટ વૉટર.
+I need help. | મને મદદ જોઈએ છે. | આઈ નીડ હેલ્પ.
+This is my bag. | આ મારી થેલી છે. | દિસ ઇઝ માય બૅગ.
+That is your book. | તે તમારું પુસ્તક છે. | ધૅટ ઇઝ યોર બુક.
+I do not know. | મને ખબર નથી. | આઈ ડૂ નૉટ નો.
+I understand. | મને સમજાયું. | આઈ અંડરસ્ટૅન્ડ.
+I do not understand. | મને સમજાયું નહીં. | આઈ ડૂ નૉટ અંડરસ્ટૅન્ડ.
+Please say it again. | કૃપા કરીને ફરી કહો. | પ્લીઝ સે ઇટ અગેન.
+# આંકડા | Numbers
+One, two, three. | એક, બે, ત્રણ. | વન, ટૂ, થ્રી.
+Four, five, six. | ચાર, પાંચ, છ. | ફોર, ફાઇવ, સિક્સ.
+Seven, eight, nine, ten. | સાત, આઠ, નવ, દસ. | સેવન, એઇટ, નાઇન, ટેન.
+Eleven, twelve. | અગિયાર, બાર. | ઇલેવન, ટ્વેલ્વ.
+Fifteen. | પંદર. | ફિફ્ટીન.
+Twenty. | વીસ. | ટ્વેન્ટી.
+Fifty. | પચાસ. | ફિફ્ટી.
+One hundred. | સો. | વન હન્ડ્રેડ.
+How many? | કેટલા? | હાઉ મેની?
+I have two sons. | મારે બે દીકરા છે. | આઈ હૅવ ટૂ સન્સ.
+## પરિવાર અને રોજિંદું જીવન | Family and daily life
+# પરિવાર | Family
+This is my husband. | આ મારા પતિ છે. | દિસ ઇઝ માય હસબંડ.
+This is my son. | આ મારો દીકરો છે. | દિસ ઇઝ માય સન.
+This is my daughter. | આ મારી દીકરી છે. | દિસ ઇઝ માય ડૉટર.
+My mother is at home. | મારી મમ્મી ઘરે છે. | માય મધર ઇઝ ઍટ હોમ.
+My father is in Surat. | મારા પપ્પા સુરતમાં છે. | માય ફાધર ઇઝ ઇન સુરત.
+I have one brother. | મારે એક ભાઈ છે. | આઈ હૅવ વન બ્રધર.
+I have two sisters. | મારે બે બહેનો છે. | આઈ હૅવ ટૂ સિસ્ટર્સ.
+My grandson is small. | મારો પૌત્ર નાનો છે. | માય ગ્રૅન્ડસન ઇઝ સ્મૉલ.
+We are a big family. | અમારું મોટું કુટુંબ છે. | વી આર અ બિગ ફૅમિલી.
+How is your family? | તમારા ઘરે બધા કેમ છે? | હાઉ ઇઝ યોર ફૅમિલી?
+# વર્ણન કરીએ | Describing things
+He is tall. | તે ઊંચા છે. | હી ઇઝ ટૉલ.
+She is kind. | તે દયાળુ છે. | શી ઇઝ કાઇન્ડ.
+My house is big. | મારું ઘર મોટું છે. | માય હાઉસ ઇઝ બિગ.
+The room is small. | ઓરડો નાનો છે. | ધ રૂમ ઇઝ સ્મૉલ.
+This is very good. | આ ખૂબ સરસ છે. | દિસ ઇઝ વેરી ગુડ.
+It is too hot. | ખૂબ ગરમી છે. | ઇટ ઇઝ ટૂ હૉટ.
+The tea is cold. | ચા ઠંડી છે. | ધ ટી ઇઝ કોલ્ડ.
+This is new. | આ નવું છે. | દિસ ઇઝ ન્યૂ.
+That is old. | તે જૂનું છે. | ધૅટ ઇઝ ઓલ્ડ.
+She is very beautiful. | તે ખૂબ સુંદર છે. | શી ઇઝ વેરી બ્યુટીફુલ.
+# લાગણીઓ | Feelings
+I am happy. | હું ખુશ છું. | આઈ એમ હૅપી.
+I am tired. | હું થાકી ગઈ છું. | આઈ એમ ટાયર્ડ.
+I am hungry. | મને ભૂખ લાગી છે. | આઈ એમ હંગ્રી.
+I am thirsty. | મને તરસ લાગી છે. | આઈ એમ થર્સ્ટી.
+I am sleepy. | મને ઊંઘ આવે છે. | આઈ એમ સ્લીપી.
+I am worried. | મને ચિંતા છે. | આઈ એમ વરીડ.
+I am angry. | મને ગુસ્સો આવ્યો છે. | આઈ એમ ઍંગ્રી.
+I am sad. | હું દુઃખી છું. | આઈ એમ સૅડ.
+I feel good today. | આજે મને સારું લાગે છે. | આઈ ફીલ ગુડ ટુડે.
+I am excited. | મને ઉત્સાહ છે. | આઈ એમ એક્સાઇટેડ.
+# રોજનાં કામ | Daily actions
+I wake up early. | હું વહેલી ઊઠું છું. | આઈ વેક અપ અર્લી.
+I drink tea. | હું ચા પીઉં છું. | આઈ ડ્રિંક ટી.
+I cook food. | હું રસોઈ બનાવું છું. | આઈ કુક ફૂડ.
+I clean the house. | હું ઘર સાફ કરું છું. | આઈ ક્લીન ધ હાઉસ.
+I wash clothes. | હું કપડાં ધોઉં છું. | આઈ વૉશ ક્લોથ્સ.
+I go to the market. | હું બજારમાં જાઉં છું. | આઈ ગો ટુ ધ માર્કેટ.
+I watch TV. | હું ટીવી જોઉં છું. | આઈ વૉચ ટીવી.
+I read the newspaper. | હું છાપું વાંચું છું. | આઈ રીડ ધ ન્યૂઝપેપર.
+I pray every day. | હું રોજ પ્રાર્થના કરું છું. | આઈ પ્રે એવરી ડે.
+I sleep at night. | હું રાત્રે સૂઈ જાઉં છું. | આઈ સ્લીપ ઍટ નાઇટ.
+# વાર અને મહિના | Days and months
+Today is Monday. | આજે સોમવાર છે. | ટુડે ઇઝ મન્ડે.
+Tomorrow is Tuesday. | કાલે મંગળવાર છે. | ટુમૉરો ઇઝ ટ્યૂઝડે.
+Yesterday was Sunday. | ગઈકાલે રવિવાર હતો. | યેસ્ટરડે વૉઝ સન્ડે.
+Wednesday and Thursday. | બુધવાર અને ગુરુવાર. | વેન્ઝડે એન્ડ થર્સડે.
+Friday and Saturday. | શુક્રવાર અને શનિવાર. | ફ્રાઇડે એન્ડ સૅટરડે.
+What day is today? | આજે કયો વાર છે? | વૉટ ડે ઇઝ ટુડે?
+This month is January. | આ મહિનો જાન્યુઆરી છે. | દિસ મન્થ ઇઝ જૅન્યુઅરી.
+My birthday is in March. | મારો જન્મદિવસ માર્ચમાં છે. | માય બર્થડે ઇઝ ઇન માર્ચ.
+There are seven days in a week. | અઠવાડિયામાં સાત દિવસ હોય છે. | ધેર આર સેવન ડેઝ ઇન અ વીક.
+There are twelve months in a year. | વર્ષમાં બાર મહિના હોય છે. | ધેર આર ટ્વેલ્વ મન્થ્સ ઇન અ યર.
+## સમય, હવામાન અને ઘર | Time, weather and home
+# સમય | Telling the time
+What time is it? | કેટલા વાગ્યા? | વૉટ ટાઇમ ઇઝ ઇટ?
+It is nine o'clock. | નવ વાગ્યા છે. | ઇટ ઇઝ નાઇન ઓ'ક્લૉક.
+It is half past ten. | સાડા દસ વાગ્યા છે. | ઇટ ઇઝ હાફ પાસ્ટ ટેન.
+It is a quarter past five. | સવા પાંચ વાગ્યા છે. | ઇટ ઇઝ અ ક્વૉર્ટર પાસ્ટ ફાઇવ.
+It is a quarter to six. | પોણા છ વાગ્યા છે. | ઇટ ઇઝ અ ક્વૉર્ટર ટુ સિક્સ.
+In the morning. | સવારે. | ઇન ધ મૉર્નિંગ.
+In the afternoon. | બપોરે. | ઇન ધ આફ્ટરનૂન.
+In the evening. | સાંજે. | ઇન ધ ઈવનિંગ.
+At night. | રાત્રે. | ઍટ નાઇટ.
+Come at four o'clock. | ચાર વાગ્યે આવજો. | કમ ઍટ ફોર ઓ'ક્લૉક.
+# સવારની દિનચર્યા | Morning routine
+I brush my teeth. | હું દાંત સાફ કરું છું. | આઈ બ્રશ માય ટીથ.
+I take a bath. | હું નાહું છું. | આઈ ટેક અ બાથ.
+I make tea for everyone. | હું બધા માટે ચા બનાવું છું. | આઈ મેક ટી ફૉર એવરીવન.
+We have breakfast at eight. | અમે આઠ વાગ્યે નાસ્તો કરીએ છીએ. | વી હૅવ બ્રેકફાસ્ટ ઍટ એઇટ.
+I light the lamp. | હું દીવો કરું છું. | આઈ લાઇટ ધ લૅમ્પ.
+I water the plants. | હું છોડને પાણી આપું છું. | આઈ વૉટર ધ પ્લાન્ટ્સ.
+The children go to school. | બાળકો શાળાએ જાય છે. | ધ ચિલ્ડ્રન ગો ટુ સ્કૂલ.
+My husband goes to work. | મારા પતિ કામ પર જાય છે. | માય હસબંડ ગોઝ ટુ વર્ક.
+I take a walk in the garden. | હું બગીચામાં ચાલવા જાઉં છું. | આઈ ટેક અ વૉક ઇન ધ ગાર્ડન.
+I am busy in the morning. | હું સવારે વ્યસ્ત હોઉં છું. | આઈ એમ બિઝી ઇન ધ મૉર્નિંગ.
+# હવામાન | Weather
+It is sunny today. | આજે તડકો છે. | ઇટ ઇઝ સની ટુડે.
+It is raining. | વરસાદ પડી રહ્યો છે. | ઇટ ઇઝ રેઇનિંગ.
+It is cloudy. | આકાશમાં વાદળો છે. | ઇટ ઇઝ ક્લાઉડી.
+It is very hot. | ખૂબ ગરમી છે. | ઇટ ઇઝ વેરી હૉટ.
+It is cold in winter. | શિયાળામાં ઠંડી હોય છે. | ઇટ ઇઝ કોલ્ડ ઇન વિન્ટર.
+The wind is strong. | પવન જોરદાર છે. | ધ વિન્ડ ઇઝ સ્ટ્રૉન્ગ.
+Take an umbrella. | છત્રી લઈ જાઓ. | ટેક એન અમ્બ્રેલા.
+How is the weather? | હવામાન કેવું છે? | હાઉ ઇઝ ધ વેધર?
+I like the rainy season. | મને ચોમાસું ગમે છે. | આઈ લાઇક ધ રેઇની સીઝન.
+Summer is coming. | ઉનાળો આવી રહ્યો છે. | સમર ઇઝ કમિંગ.
+# રંગ અને વસ્તુઓ | Colors and things
+The sari is red. | સાડી લાલ છે. | ધ સારી ઇઝ રેડ.
+The sky is blue. | આકાશ વાદળી છે. | ધ સ્કાય ઇઝ બ્લૂ.
+The leaves are green. | પાંદડાં લીલાં છે. | ધ લીવ્ઝ આર ગ્રીન.
+The flower is yellow. | ફૂલ પીળું છે. | ધ ફ્લાવર ઇઝ યેલો.
+The cat is white. | બિલાડી સફેદ છે. | ધ કૅટ ઇઝ વ્હાઇટ.
+The bag is black. | થેલી કાળી છે. | ધ બૅગ ઇઝ બ્લૅક.
+I like pink. | મને ગુલાબી રંગ ગમે છે. | આઈ લાઇક પિંક.
+Which color do you like? | તમને કયો રંગ ગમે છે? | વિચ કલર ડૂ યુ લાઇક?
+This is my phone. | આ મારો ફોન છે. | દિસ ઇઝ માય ફોન.
+Where are my glasses? | મારા ચશ્મા ક્યાં છે? | વેર આર માય ગ્લાસિઝ?
+# ઘરના ઓરડા | Rooms at home
+This is my house. | આ મારું ઘર છે. | દિસ ઇઝ માય હાઉસ.
+This is the kitchen. | આ રસોડું છે. | દિસ ઇઝ ધ કિચન.
+This is the bedroom. | આ સૂવાનો ઓરડો છે. | દિસ ઇઝ ધ બેડરૂમ.
+The bathroom is there. | બાથરૂમ ત્યાં છે. | ધ બાથરૂમ ઇઝ ધેર.
+Please sit on the sofa. | કૃપા કરીને સોફા પર બેસો. | પ્લીઝ સિટ ઓન ધ સોફા.
+Open the door. | દરવાજો ખોલો. | ઓપન ધ ડોર.
+Close the window. | બારી બંધ કરો. | ક્લોઝ ધ વિન્ડો.
+Turn on the light. | લાઇટ ચાલુ કરો. | ટર્ન ઓન ધ લાઇટ.
+Turn off the fan. | પંખો બંધ કરો. | ટર્ન ઑફ ધ ફૅન.
+Welcome to my home. | મારા ઘરે તમારું સ્વાગત છે. | વેલકમ ટુ માય હોમ.

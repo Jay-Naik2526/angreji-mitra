@@ -1,0 +1,62 @@
+:root {
+  /* Warm paper neutrals (Gujarati home: cotton, ink, turmeric-tinted light) */
+  --bg: #f7f2e8;
+  --surface: #fffcf6;
+  --surface-2: #efe8d8;
+  --line: rgba(35, 28, 20, 0.12);
+  --line-strong: rgba(35, 28, 20, 0.28);
+
+  --ink: #231c14;
+  --ink-2: #4b4135;
+  --ink-3: #66594a;
+
+  /* One accent: indigo, from ajrakh / bandhani cloth */
+  --accent: #2a4783;
+  --accent-press: #1f3868;
+  --accent-soft: #e4eaf5;
+  --on-accent: #ffffff;
+  --deep: #1f3566;
+  --on-deep: #fbf7ee;
+  --on-deep-2: #c9d4ec;
+
+  /* Meaning colours, toned down */
+  --ok: #2b6a3c;
+  --ok-soft: #e2efe0;
+  --gentle: #77490a;
+  --gentle-soft: #f9ecca;
+
+  --font-sans: 'Noto Sans Gujarati', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-scale: 1;
+
+  --text-sm: calc(18px * var(--font-scale));
+  --text-base: calc(21px * var(--font-scale));
+  --text-lg: calc(26px * var(--font-scale));
+  --text-xl: calc(32px * var(--font-scale));
+  --text-en: calc(34px * var(--font-scale));
+
+  --tap: 60px;
+
+  --r-control: 14px;
+  --r-inner: 12px;
+  --r-card: 20px;
+
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --nav-h: 76px;
+}
+
+[data-font-scale='1'] {
+  --font-scale: 1;
+}
+[data-font-scale='1.25'] {
+  --font-scale: 1.25;
+}
+[data-font-scale='1.5'] {
+  --font-scale: 1.5;
+}

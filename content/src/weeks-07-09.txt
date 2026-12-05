@@ -1,0 +1,168 @@
+## તંદુરસ્તી | Health
+# શરીરના અંગો | The body
+My head hurts. | મારું માથું દુઃખે છે. | માય હેડ હર્ટ્સ.
+My stomach hurts. | મારું પેટ દુઃખે છે. | માય સ્ટમક હર્ટ્સ.
+I have back pain. | મને પીઠનો દુખાવો છે. | આઈ હૅવ બૅક પેઇન.
+My knees hurt. | મારા ઘૂંટણ દુઃખે છે. | માય નીઝ હર્ટ.
+My eyes are weak. | મારી આંખો નબળી છે. | માય આઇઝ આર વીક.
+My throat is sore. | મારું ગળું દુઃખે છે. | માય થ્રોટ ઇઝ સોર.
+My hand is swollen. | મારો હાથ સૂજી ગયો છે. | માય હૅન્ડ ઇઝ સ્વૉલન.
+I cannot walk well. | હું સારી રીતે ચાલી શકતી નથી. | આઈ કૅન્નૉટ વૉક વેલ.
+My leg is in pain. | મારા પગમાં દુખાવો છે. | માય લેગ ઇઝ ઇન પેઇન.
+I cannot hear well. | મને બરાબર સંભળાતું નથી. | આઈ કૅન્નૉટ હિયર વેલ.
+# ડૉક્ટર પાસે | At the doctor
+I need a doctor. | મને ડૉક્ટરની જરૂર છે. | આઈ નીડ અ ડૉક્ટર.
+I am not feeling well. | મારી તબિયત સારી નથી. | આઈ એમ નૉટ ફીલિંગ વેલ.
+I have a fever. | મને તાવ છે. | આઈ હૅવ અ ફીવર.
+I have a cough and a cold. | મને ખાંસી અને શરદી છે. | આઈ હૅવ અ કફ એન્ડ અ કોલ્ડ.
+Since when? | ક્યારથી? | સિન્સ વેન?
+Since two days. | બે દિવસથી. | સિન્સ ટૂ ડેઝ.
+I have diabetes. | મને ડાયાબિટીસ છે. | આઈ હૅવ ડાયાબિટીસ.
+I have high blood pressure. | મને બ્લડ પ્રેશર વધારે છે. | આઈ હૅવ હાઇ બ્લડ પ્રેશર.
+Is it serious? | શું તે ગંભીર છે? | ઇઝ ઇટ સિરિયસ?
+Please check me. | કૃપા કરીને મારી તપાસ કરો. | પ્લીઝ ચેક મી.
+# દવા | Medicine
+I need this medicine. | મને આ દવા જોઈએ છે. | આઈ નીડ ધિસ મેડિસિન.
+How many times a day? | દિવસમાં કેટલી વાર? | હાઉ મેની ટાઇમ્સ અ ડે?
+Take it twice a day. | દિવસમાં બે વાર લો. | ટેક ઇટ ટ્વાઇસ અ ડે.
+Take it after food. | જમ્યા પછી લો. | ટેક ઇટ આફ્ટર ફૂડ.
+Take it before sleeping. | સૂતા પહેલાં લો. | ટેક ઇટ બિફોર સ્લીપિંગ.
+Do I need a prescription? | શું પ્રિસ્ક્રિપ્શન જોઈશે? | ડૂ આઈ નીડ અ પ્રિસ્ક્રિપ્શન?
+Is there any side effect? | કોઈ આડઅસર છે? | ઇઝ ધેર એની સાઇડ ઇફેક્ટ?
+I am allergic to this. | મને આની એલર્જી છે. | આઈ એમ અલર્જિક ટુ ધિસ.
+Please give me a tablet. | કૃપા કરીને એક ગોળી આપો. | પ્લીઝ ગિવ મી અ ટૅબ્લેટ.
+I feel better now. | હવે મને સારું લાગે છે. | આઈ ફીલ બેટર નાઉ.
+# કટોકટી | Emergency
+Help! | બચાવો! | હેલ્પ!
+Call an ambulance. | ઍમ્બ્યુલન્સ બોલાવો. | કૉલ એન ઍમ્બ્યુલન્સ.
+Call the police. | પોલીસને બોલાવો. | કૉલ ધ પોલીસ.
+It is an emergency. | આ કટોકટી છે. | ઇટ ઇઝ એન ઇમર્જન્સી.
+There is a fire. | આગ લાગી છે. | ધેર ઇઝ અ ફાયર.
+Please come quickly. | કૃપા કરીને જલદી આવો. | પ્લીઝ કમ ક્વિક્લી.
+He fell down. | તેઓ પડી ગયા. | હી ફેલ ડાઉન.
+My address is here. | મારું સરનામું અહીં છે. | માય ઍડ્રેસ ઇઝ હિયર.
+I need to go to the hospital. | મારે હૉસ્પિટલ જવું છે. | આઈ નીડ ટુ ગો ટુ ધ હૉસ્પિટલ.
+Please do not worry. | કૃપા કરીને ચિંતા ન કરો. | પ્લીઝ ડૂ નૉટ વરી.
+# તંદુરસ્ત ટેવો | Healthy habits
+I do yoga every morning. | હું દરરોજ સવારે યોગ કરું છું. | આઈ ડૂ યોગા એવરી મૉર્નિંગ.
+I walk for thirty minutes. | હું ત્રીસ મિનિટ ચાલું છું. | આઈ વૉક ફૉર થર્ટી મિનિટ્સ.
+Drink more water. | વધુ પાણી પીઓ. | ડ્રિંક મોર વૉટર.
+I sleep eight hours. | હું આઠ કલાક ઊંઘું છું. | આઈ સ્લીપ એઇટ અવર્સ.
+Do not eat too much sugar. | ખૂબ વધારે ખાંડ ન ખાઓ. | ડૂ નૉટ ઈટ ટૂ મચ શુગર.
+Eat fresh food. | તાજું જમવાનું ખાઓ. | ઈટ ફ્રેશ ફૂડ.
+I take my medicine daily. | હું રોજ દવા લઉં છું. | આઈ ટેક માય મેડિસિન ડેઇલી.
+Rest is important. | આરામ જરૂરી છે. | રેસ્ટ ઇઝ ઇમ્પૉર્ટન્ટ.
+I feel strong. | હું મજબૂત અનુભવું છું. | આઈ ફીલ સ્ટ્રૉન્ગ.
+Health is wealth. | તંદુરસ્તી એ જ સંપત્તિ છે. | હેલ્થ ઇઝ વેલ્થ.
+## ફોન અને સગાંવહાલાં | Phone and people
+# ફોન પર વાત | Phone calls
+Hello, who is speaking? | હેલો, કોણ બોલે છે? | હેલો, હૂ ઇઝ સ્પીકિંગ?
+This is Meena speaking. | હું મીના બોલું છું. | દિસ ઇઝ મીના સ્પીકિંગ.
+Can I speak to Ramesh? | હું રમેશ સાથે વાત કરી શકું? | કેન આઈ સ્પીક ટુ રમેશ?
+He is not at home. | તે ઘરે નથી. | હી ઇઝ નૉટ ઍટ હોમ.
+Please call me later. | કૃપા કરીને મને પછી ફોન કરજો. | પ્લીઝ કૉલ મી લેટર.
+I cannot hear you. | મને તમારો અવાજ સંભળાતો નથી. | આઈ કૅન્નૉટ હિયર યુ.
+Please speak slowly. | કૃપા કરીને ધીમે બોલો. | પ્લીઝ સ્પીક સ્લોલી.
+The network is bad. | નેટવર્ક ખરાબ છે. | ધ નેટવર્ક ઇઝ બૅડ.
+I will call you back. | હું તમને પાછો ફોન કરીશ. | આઈ વિલ કૉલ યુ બૅક.
+Thank you for calling. | ફોન કરવા બદલ આભાર. | થેંક યુ ફૉર કૉલિંગ.
+# મેસેજ અને વીડિયો કૉલ | Messages and video calls
+I will send a message. | હું સંદેશ મોકલીશ. | આઈ વિલ સેન્ડ અ મેસેજ.
+Please send me a photo. | કૃપા કરીને મને ફોટો મોકલો. | પ્લીઝ સેન્ડ મી અ ફોટો.
+Let us do a video call. | ચાલો વીડિયો કૉલ કરીએ. | લેટ અસ ડૂ અ વીડિયો કૉલ.
+I can see you. | મને તમે દેખાઓ છો. | આઈ કૅન સી યુ.
+Can you see me? | તમને હું દેખાઉં છું? | કેન યુ સી મી?
+My phone battery is low. | મારા ફોનની બૅટરી ઓછી છે. | માય ફોન બૅટરી ઇઝ લો.
+Please charge my phone. | કૃપા કરીને મારો ફોન ચાર્જ કરો. | પ્લીઝ ચાર્જ માય ફોન.
+I got your message. | મને તમારો સંદેશ મળ્યો. | આઈ ગૉટ યોર મેસેજ.
+Send it on WhatsApp. | તે વૉટ્સઍપ પર મોકલો. | સેન્ડ ઇટ ઑન વૉટ્સઍપ.
+The internet is slow. | ઇન્ટરનેટ ધીમું છે. | ધ ઇન્ટરનેટ ઇઝ સ્લો.
+# મહેમાનગતિ | Guests and visits
+Please come to my house. | કૃપા કરીને મારા ઘરે આવો. | પ્લીઝ કમ ટુ માય હાઉસ.
+Come in, please. | અંદર આવો. | કમ ઇન, પ્લીઝ.
+Please have a seat. | કૃપા કરીને બેસો. | પ્લીઝ હૅવ અ સીટ.
+Would you like some water? | તમને પાણી જોઈએ? | વુડ યુ લાઇક સમ વૉટર?
+Would you like tea? | તમે ચા લેશો? | વુડ યુ લાઇક ટી?
+Thank you for coming. | આવવા બદલ આભાર. | થેંક યુ ફૉર કમિંગ.
+It was nice meeting you. | તમને મળીને સારું લાગ્યું. | ઇટ વૉઝ નાઇસ મીટિંગ યુ.
+Please come again. | કૃપા કરીને ફરી આવજો. | પ્લીઝ કમ અગેન.
+I am coming to your house. | હું તમારા ઘરે આવી રહી છું. | આઈ એમ કમિંગ ટુ યોર હાઉસ.
+Please give my regards to your family. | તમારા પરિવારને મારી યાદ કહેજો. | પ્લીઝ ગિવ માય રિગાર્ડ્ઝ ટુ યોર ફૅમિલી.
+# તહેવારો અને શુભેચ્છા | Festivals and wishes
+Happy Diwali. | દિવાળીની શુભેચ્છાઓ. | હૅપી દિવાલી.
+Happy New Year. | નવા વર્ષની શુભેચ્છાઓ. | હૅપી ન્યૂ યર.
+Happy birthday. | જન્મદિવસની શુભેચ્છાઓ. | હૅપી બર્થડે.
+Happy Uttarayan. | ઉત્તરાયણની શુભેચ્છાઓ. | હૅપી ઉત્તરાયણ.
+Congratulations. | અભિનંદન. | કૉન્ગ્રૅચ્યુલેશન્સ.
+We celebrate festivals together. | અમે તહેવારો સાથે ઉજવીએ છીએ. | વી સેલિબ્રેટ ફેસ્ટિવલ્સ ટુગેધર.
+We make sweets at home. | અમે ઘરે મીઠાઈ બનાવીએ છીએ. | વી મેક સ્વીટ્સ ઍટ હોમ.
+We go to the temple. | અમે મંદિર જઈએ છીએ. | વી ગો ટુ ધ ટેમ્પલ.
+Wish you all the best. | તમને શુભેચ્છાઓ. | વિશ યુ ઓલ ધ બેસ્ટ.
+May God bless you. | ભગવાન તમારું ભલું કરે. | મે ગૉડ બ્લેસ યુ.
+# મારો પરિવાર વિશે | Talking about my family
+My daughter lives in America. | મારી દીકરી અમેરિકામાં રહે છે. | માય ડૉટર લિવ્ઝ ઇન અમેરિકા.
+My son works in a bank. | મારો દીકરો બૅંકમાં કામ કરે છે. | માય સન વર્ક્સ ઇન અ બૅંક.
+I have three grandchildren. | મારે ત્રણ પૌત્ર-પૌત્રીઓ છે. | આઈ હૅવ થ્રી ગ્રૅન્ડચિલ્ડ્રન.
+They are very sweet. | તેઓ ખૂબ મીઠડાં છે. | ધે આર વેરી સ્વીટ.
+I miss them. | મને તેમની યાદ આવે છે. | આઈ મિસ ધેમ.
+They call me every Sunday. | તેઓ દર રવિવારે મને ફોન કરે છે. | ધે કૉલ મી એવરી સન્ડે.
+My daughter-in-law is very helpful. | મારી વહુ ખૂબ મદદરૂપ છે. | માય ડૉટર-ઇન-લૉ ઇઝ વેરી હેલ્પફુલ.
+I am proud of my children. | મને મારાં બાળકો પર ગર્વ છે. | આઈ એમ પ્રાઉડ ઑફ માય ચિલ્ડ્રન.
+My family is my strength. | મારો પરિવાર મારી તાકાત છે. | માય ફૅમિલી ઇઝ માય સ્ટ્રેન્થ.
+We live together. | અમે સાથે રહીએ છીએ. | વી લિવ ટુગેધર.
+## વાક્ય બનાવતા શીખીએ | Building sentences
+# પ્રશ્નો પૂછીએ | Asking questions
+What is this? | આ શું છે? | વૉટ ઇઝ ધિસ?
+Who is that? | તે કોણ છે? | હૂ ઇઝ ધૅટ?
+Where are you going? | તમે ક્યાં જઈ રહ્યા છો? | વેર આર યુ ગોઇંગ?
+When will you come? | તમે ક્યારે આવશો? | વેન વિલ યુ કમ?
+Why are you late? | તમે મોડા કેમ છો? | વાય આર યુ લેટ?
+How do you do this? | આ કેવી રીતે કરવું? | હાઉ ડૂ યુ ડૂ ધિસ?
+Which one do you want? | તમને કયું જોઈએ છે? | વિચ વન ડૂ યુ વૉન્ટ?
+Whose bag is this? | આ કોની થેલી છે? | હૂઝ બૅગ ઇઝ ધિસ?
+How old are you? | તમારી ઉંમર કેટલી છે? | હાઉ ઓલ્ડ આર યુ?
+How far is it? | તે કેટલું દૂર છે? | હાઉ ફાર ઇઝ ઇટ?
+# શકું છું / શકતી નથી | Can and cannot
+I can speak English. | હું અંગ્રેજી બોલી શકું છું. | આઈ કૅન સ્પીક ઇંગ્લિશ.
+I can cook well. | હું સારી રસોઈ બનાવી શકું છું. | આઈ કૅન કુક વેલ.
+I cannot drive. | હું ગાડી ચલાવી શકતી નથી. | આઈ કૅન્નૉટ ડ્રાઇવ.
+Can you wait a minute? | તમે એક મિનિટ રાહ જોઈ શકશો? | કેન યુ વેઇટ અ મિનિટ?
+Can I come in? | હું અંદર આવી શકું? | કેન આઈ કમ ઇન?
+Can I sit here? | હું અહીં બેસી શકું? | કેન આઈ સિટ હિયર?
+You can use my phone. | તમે મારો ફોન વાપરી શકો છો. | યુ કૅન યૂઝ માય ફોન.
+I could not sleep. | હું સૂઈ શકી નહીં. | આઈ કુડ નૉટ સ્લીપ.
+May I ask a question? | હું એક પ્રશ્ન પૂછી શકું? | મે આઈ આસ્ક અ ક્વેશ્ચન?
+I will try. | હું પ્રયત્ન કરીશ. | આઈ વિલ ટ્રાય.
+# ગઈકાલની વાતો | Talking about yesterday
+I went to the temple yesterday. | હું ગઈકાલે મંદિર ગઈ હતી. | આઈ વેન્ટ ટુ ધ ટેમ્પલ યેસ્ટરડે.
+I cooked dal and rice. | મેં દાળ-ભાત બનાવ્યાં. | આઈ કુક્ડ દાલ એન્ડ રાઇસ.
+We watched a movie. | અમે ફિલ્મ જોઈ. | વી વૉચ્ડ અ મૂવી.
+She called me last night. | તેણે ગઈ રાત્રે મને ફોન કર્યો. | શી કૉલ્ડ મી લાસ્ટ નાઇટ.
+I met my friend. | હું મારી બહેનપણીને મળી. | આઈ મેટ માય ફ્રેન્ડ.
+I was at home. | હું ઘરે હતી. | આઈ વૉઝ ઍટ હોમ.
+They were happy. | તેઓ ખુશ હતા. | ધે વર હૅપી.
+I did not go. | હું ગઈ નહીં. | આઈ ડિડ નૉટ ગો.
+Did you eat? | તમે જમ્યા? | ડિડ યુ ઈટ?
+I ate at six. | મેં છ વાગ્યે જમ્યું. | આઈ એટ ઍટ સિક્સ.
+# આવતીકાલની વાતો | Talking about tomorrow
+I will go tomorrow. | હું કાલે જઈશ. | આઈ વિલ ગો ટુમૉરો.
+We will meet next week. | અમે આવતા અઠવાડિયે મળીશું. | વી વિલ મીટ નેક્સ્ટ વીક.
+I will call you tonight. | હું તમને આજે રાત્રે ફોન કરીશ. | આઈ વિલ કૉલ યુ ટુનાઇટ.
+She will come soon. | તે જલદી આવશે. | શી વિલ કમ સૂન.
+It will rain tomorrow. | કાલે વરસાદ પડશે. | ઇટ વિલ રેઇન ટુમૉરો.
+I am going to cook now. | હું હમણાં રસોઈ બનાવવા જઈ રહી છું. | આઈ એમ ગોઇંગ ટુ કુક નાઉ.
+What will you do tomorrow? | તમે કાલે શું કરશો? | વૉટ વિલ યુ ડૂ ટુમૉરો?
+Maybe I will come. | કદાચ હું આવીશ. | મેબી આઈ વિલ કમ.
+I will not forget. | હું ભૂલીશ નહીં. | આઈ વિલ નૉટ ફર્ગેટ.
+See you soon. | જલદી મળીશું. | સી યુ સૂન.
+# મારી પાસે છે | Have and there is
+I have a phone. | મારી પાસે ફોન છે. | આઈ હૅવ અ ફોન.
+She has a car. | તેની પાસે ગાડી છે. | શી હૅઝ અ કાર.
+Do you have a pen? | તમારી પાસે પેન છે? | ડૂ યુ હૅવ અ પેન?
+I do not have time. | મારી પાસે સમય નથી. | આઈ ડૂ નૉટ હૅવ ટાઇમ.
+There is milk in the fridge. | ફ્રિજમાં દૂધ છે. | ધેર ઇઝ મિલ્ક ઇન ધ ફ્રિજ.
+There are two chairs. | બે ખુરશીઓ છે. | ધેર આર ટૂ ચેર્સ.
+Is there a toilet here? | અહીં શૌચાલય છે? | ઇઝ ધેર અ ટૉઇલેટ હિયર?
+There is no sugar. | ખાંડ નથી. | ધેર ઇઝ નો શુગર.
+I have a question. | મારે એક પ્રશ્ન છે. | આઈ હૅવ અ ક્વેશ્ચન.
+We have a lot of time. | અમારી પાસે ઘણો સમય છે. | વી હૅવ અ લૉટ ઑફ ટાઇમ.
