@@ -1,5 +1,45 @@
 let worker;
 
+// What the on-device speech model is doing, so screens can show real progress.
+const model = { state: 'idle', percent: 0 }; // idle | loading | ready | failed
+const listeners = new Set();
+
+export function getModelStatus() {
+  return { ...model };
+}
+
+export function subscribeModelStatus(callback) {
+  listeners.add(callback);
+  return () => listeners.delete(callback);
+}
+
+function setModel(patch) {
+  Object.assign(model, patch);
+  listeners.forEach((callback) => callback({ ...model }));
+}
+
+function getWorker() {
+  if (!worker) {
+    worker = new Worker(new URL('./transcribe.worker.js', import.meta.url), { type: 'module' });
+    worker.addEventListener('message', ({ data }) => {
+      if (data.percent !== undefined && model.state !== 'ready') setModel({ state: 'loading', percent: data.percent });
+      else if (data.loading === true && model.state !== 'ready') setModel({ state: 'loading' });
+      else if (data.loading === false || data.warmed) setModel({ state: 'ready', percent: 100 });
+      else if (data.failed) {
+        worker?.terminate();
+        worker = undefined;
+        setModel({ state: 'failed' });
+      }
+    });
+    worker.addEventListener('error', () => {
+      worker?.terminate();
+      worker = undefined;
+      setModel({ state: 'failed' });
+    });
+  }
+  return worker;
+}
+
 export function supportsHomeScreenMic() {
   return Boolean(navigator.mediaDevices?.getUserMedia && window.MediaRecorder &&
     window.AudioContext && window.OfflineAudioContext && window.Worker);
@@ -11,10 +51,12 @@ export function supportsHomeScreenMic() {
  */
 export function warmUpHomeScreenMic() {
   if (!supportsHomeScreenMic() || navigator.onLine === false) return;
+  if (model.state === 'ready' || model.state === 'loading') return;
   try {
-    worker ||= new Worker(new URL('./transcribe.worker.js', import.meta.url), { type: 'module' });
-    worker.postMessage({ type: 'warm' });
+    setModel({ state: 'loading', percent: 0 });
+    getWorker().postMessage({ type: 'warm' });
   } catch {
+    setModel({ state: 'failed' });
     // Warm-up is optional.
   }
 }
@@ -42,11 +84,7 @@ export function startHomeScreenMic({ onAudioStart, onProcessing, onResult, onErr
     document.removeEventListener('visibilitychange', onVisibilityChange);
     if (recorder?.state === 'recording') recorder.stop();
     releaseMic();
-    if (processingWorker) {
-      processingWorker.terminate();
-      worker = undefined;
-      processingWorker = undefined;
-    }
+    processingWorker = undefined;
   }
 
   function fail(code) {
@@ -72,11 +110,12 @@ export function startHomeScreenMic({ onAudioStart, onProcessing, onResult, onErr
       const buffer = await decoder.decodeAudioData(await new Blob(chunks).arrayBuffer());
       if (closed) return;
       const samples = buffer.getChannelData(0).slice();
-      worker ||= new Worker(new URL('./transcribe.worker.js', import.meta.url), { type: 'module' });
+      worker = getWorker();
       processingWorker = worker;
       worker.onerror = () => fail('model-unavailable');
       worker.onmessage = ({ data }) => {
         if (closed) return;
+        if (data.percent !== undefined || data.warmed) return;
         if (data.failed) return fail('model-unavailable');
         if ('loading' in data) return onProcessing(data.loading);
         clearTimeout(timer);

@@ -1,4 +1,10 @@
-import { startHomeScreenMic, supportsHomeScreenMic, warmUpHomeScreenMic } from '../../speech/homeScreenMic.js';
+import {
+  getModelStatus,
+  startHomeScreenMic,
+  subscribeModelStatus,
+  supportsHomeScreenMic,
+  warmUpHomeScreenMic,
+} from '../../speech/homeScreenMic.js';
 import { isCompleteMatch, matchSpeech } from '../../speech/matcher.js';
 import { isIosHomeScreenApp, isSpeechRecognitionSupported, startRecognition } from '../../speech/stt.js';
 import { escapeHtml } from '../escape.js';
@@ -45,6 +51,24 @@ export function renderLessonPlayer(
     }
   }
 
+  function modelStatusInner() {
+    if (!iosHomeApp) return '';
+    const status = getModelStatus();
+    if (status.state === 'loading') {
+      const pct = Math.max(0, Math.min(99, status.percent || 0));
+      return `<p class="muted small">બોલવાની સુવિધા ડાઉનલોડ થઈ રહી છે: ${pct}%. આ ફક્ત પહેલી વાર થાય છે, ઇન્ટરનેટ ચાલુ રાખજો.</p>
+        <div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><div class="track-fill" style="width:${pct}%"></div></div>`;
+    }
+    if (status.state === 'ready') return '<p class="small" style="color:var(--ok)">બોલવાની સુવિધા તૈયાર છે. માઇક દબાવો.</p>';
+    if (status.state === 'failed') return '<p class="small" style="color:var(--gentle)">બોલવાની સુવિધા ડાઉનલોડ થઈ શકી નથી. ઇન્ટરનેટ તપાસો અને પાનું ફરી ખોલો. ત્યાં સુધી "મેં બોલ્યું" વાપરો.</p>';
+    return '';
+  }
+
+  function updateModelStatusDom() {
+    const el = container.querySelector('[data-model-status]');
+    if (el) el.innerHTML = modelStatusInner();
+  }
+
   function micButtonLabel() {
     if (micStage === 'processing') return 'તપાસી રહ્યા છીએ...';
     if (micStage === 'listening') return 'સાંભળું છું... બોલો';
@@ -55,7 +79,9 @@ export function renderLessonPlayer(
   function micStatusText() {
     if (micStage === 'starting') return 'માઇક તૈયાર થાય છે. "હવે બોલો" દેખાય પછી બોલવાનું શરૂ કરો.';
     if (micStage === 'listening') return 'હવે બોલો. વાક્ય પૂરું થતાં જ આપમેળે અટકી જશે.';
-    if (micStage === 'processing' && loadingModel) return 'પહેલી વાર બોલવાની સુવિધા ડાઉનલોડ થાય છે. થોડી વાર રાહ જુઓ.';
+    if (micStage === 'processing' && getModelStatus().state === 'loading') {
+      return `બોલવાની સુવિધા ડાઉનલોડ થઈ રહી છે (${getModelStatus().percent || 0}%). પૂરી થતાં જ તમારો અવાજ તપાસાશે.`;
+    }
     if (micStage === 'processing') return 'તમારો અવાજ તપાસી રહ્યા છીએ...';
     return '';
   }
@@ -88,6 +114,7 @@ export function renderLessonPlayer(
           }
         </div>`
       : `<div class="stack-sm">
+          <div class="stack-sm" data-model-status>${modelStatusInner()}</div>
           <button type="button" class="btn ${isListening ? 'btn-secondary' : 'btn-primary'} btn-block" data-action="mic-practice" ${micStage === 'processing' ? 'disabled' : ''}>
             ${icon(isListening ? 'stop' : 'mic', { size: 22, fill: isListening })}
             <span>${micButtonLabel()}</span>
@@ -453,7 +480,17 @@ export function renderLessonPlayer(
     });
   }
 
-  if (iosHomeApp && micSupported) setTimeout(warmUpHomeScreenMic, 1500);
+  let unsubscribeModel = () => {};
+  if (iosHomeApp && micSupported) {
+    warmUpHomeScreenMic();
+    unsubscribeModel = subscribeModelStatus(() => {
+      updateModelStatusDom();
+      if (micStage === 'processing') {
+        const el = container.querySelector('[role="status"]');
+        if (el) el.textContent = micStatusText();
+      }
+    });
+  }
 
   const unsubscribeVoices = tts.subscribeVoices(() => {
     if (!isListening) {
@@ -464,6 +501,7 @@ export function renderLessonPlayer(
   render();
 
   return () => {
+    unsubscribeModel();
     unsubscribeVoices();
     abortActiveRecognition();
     tts.stop();
