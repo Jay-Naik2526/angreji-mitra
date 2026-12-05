@@ -12,6 +12,21 @@ export function isSpeechRecognitionSupported() {
 }
 
 /**
+ * iPhone/iPad apps added to the Home Screen run in a mode where Safari's speech
+ * recognition is blocked. It still works in a normal Safari tab.
+ * @returns {boolean}
+ */
+export function isIosHomeScreenApp() {
+  if (typeof window === 'undefined' || typeof navigator === 'undefined') return false;
+  const ua = navigator.userAgent || '';
+  const isIos = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const standalone =
+    navigator.standalone === true ||
+    (typeof window.matchMedia === 'function' && window.matchMedia('(display-mode: standalone)').matches);
+  return isIos && standalone;
+}
+
+/**
  * Check whether the page is running in a secure context required for mic access.
  * @returns {boolean}
  */

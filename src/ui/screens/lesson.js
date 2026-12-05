@@ -1,5 +1,5 @@
 import { isCompleteMatch, matchSpeech } from '../../speech/matcher.js';
-import { isSpeechRecognitionSupported, startRecognition } from '../../speech/stt.js';
+import { isIosHomeScreenApp, isSpeechRecognitionSupported, startRecognition } from '../../speech/stt.js';
 import { escapeHtml } from '../escape.js';
 import { icon } from '../icons.js';
 import { renderStepper } from '../stepper.js';
@@ -14,7 +14,8 @@ export function renderLessonPlayer(
   let micStage = 'idle'; // 'idle' | 'starting' | 'listening' | 'processing'
   let interimText = '';
   let showDisclosure = false;
-  let micSupported = isSpeechRecognitionSupported();
+  const iosHomeApp = isIosHomeScreenApp();
+  let micSupported = isSpeechRecognitionSupported() && !iosHomeApp;
   let forceSelfCheck = !micSupported;
   let activeRecognition = null;
   let micSessionId = 0;
@@ -75,6 +76,11 @@ export function renderLessonPlayer(
         </div>`
       : forceSelfCheck
       ? `<div class="stack-sm">
+          ${
+            iosHomeApp
+              ? `<div class="tip">${icon('bulb', { size: 20 })}<span>આઇફોનની હોમ સ્ક્રીન એપમાં માઇક ચાલતું નથી. માઇકથી તપાસ કરાવવી હોય તો Safari બ્રાઉઝરમાં આ એપની લિંક ખોલો.</span></div>`
+              : ''
+          }
           <p class="muted">પહેલા સાંભળો, પછી મોટેથી આ વાક્ય ત્રણ વાર બોલો.</p>
           <button type="button" class="btn btn-secondary btn-block" data-action="self-spoke">${icon('check', { size: 22 })}<span>મેં બોલ્યું</span></button>
           ${
@@ -231,8 +237,8 @@ export function renderLessonPlayer(
       };
     }
     return {
-      toSelfCheck: false,
-      text: 'માઇકમાં થોડી અડચણ આવી — ફરી પ્રયત્ન કરો અથવા "જાતે તપાસો" વાપરો.',
+      toSelfCheck: code === 'aborted' || code === 'start-failed',
+      text: `માઇકમાં થોડી અડચણ આવી (કોડ: ${code}). ફરી પ્રયત્ન કરો, અથવા "મેં બોલ્યું" થી મહાવરો કરો.`,
     };
   }
 
