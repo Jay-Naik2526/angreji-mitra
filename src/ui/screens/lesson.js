@@ -15,7 +15,7 @@ export function renderLessonPlayer(
   let interimText = '';
   let showDisclosure = false;
   const iosHomeApp = isIosHomeScreenApp();
-  let micSupported = isSpeechRecognitionSupported() && !iosHomeApp;
+  let micSupported = isSpeechRecognitionSupported();
   let forceSelfCheck = !micSupported;
   let activeRecognition = null;
   let micSessionId = 0;
@@ -76,11 +76,6 @@ export function renderLessonPlayer(
         </div>`
       : forceSelfCheck
       ? `<div class="stack-sm">
-          ${
-            iosHomeApp
-              ? `<div class="tip">${icon('bulb', { size: 20 })}<span>આઇફોનની હોમ સ્ક્રીન એપમાં માઇક ચાલતું નથી. માઇકથી તપાસ કરાવવી હોય તો Safari બ્રાઉઝરમાં આ એપની લિંક ખોલો.</span></div>`
-              : ''
-          }
           <p class="muted">પહેલા સાંભળો, પછી મોટેથી આ વાક્ય ત્રણ વાર બોલો.</p>
           <button type="button" class="btn btn-secondary btn-block" data-action="self-spoke">${icon('check', { size: 22 })}<span>મેં બોલ્યું</span></button>
           ${
@@ -297,6 +292,10 @@ export function renderLessonPlayer(
         interimText = '';
         activeRecognition = null;
         const mapped = mapMicErrorMessage(code);
+        if (iosHomeApp && mapped.toSelfCheck !== undefined && code !== 'no-speech') {
+          mapped.text += ' આઇફોનની હોમ સ્ક્રીન એપમાં માઇક ન ચાલે તો Safari બ્રાઉઝરમાં લિંક ખોલો.';
+          mapped.toSelfCheck = true;
+        }
         if (mapped.toSelfCheck) {
           forceSelfCheck = true;
         }
