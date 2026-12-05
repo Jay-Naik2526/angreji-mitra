@@ -1,4 +1,4 @@
-import { startHomeScreenMic, supportsHomeScreenMic } from '../../speech/homeScreenMic.js';
+import { startHomeScreenMic, supportsHomeScreenMic, warmUpHomeScreenMic } from '../../speech/homeScreenMic.js';
 import { isCompleteMatch, matchSpeech } from '../../speech/matcher.js';
 import { isIosHomeScreenApp, isSpeechRecognitionSupported, startRecognition } from '../../speech/stt.js';
 import { escapeHtml } from '../escape.js';
@@ -15,7 +15,7 @@ export function renderLessonPlayer(
   let micStage = 'idle'; // 'idle' | 'starting' | 'listening' | 'processing'
   let interimText = '';
   let showDisclosure = false;
-  const iosHomeApp = isIosHomeScreenApp();
+  const iosHomeApp = isIosHomeScreenApp() || new URLSearchParams(location.search).has('whisper');
   const micSupported = iosHomeApp ? supportsHomeScreenMic() : isSpeechRecognitionSupported();
   let loadingModel = false;
   let forceSelfCheck = !micSupported;
@@ -191,7 +191,7 @@ export function renderLessonPlayer(
   }
 
   function mapMicErrorMessage(code) {
-    if (code === 'model-unavailable') return { toSelfCheck: false, text: 'અવાજ તપાસી શકાયો નહીં. ઇન્ટરનેટ જોડાયેલું હોય ત્યારે ફરી માઇક દબાવો.' };
+    if (code === 'model-unavailable') return { toSelfCheck: true, text: 'આ વખતે અવાજ તપાસી શકાયો નહીં. હમણાં "મેં બોલ્યું" બટનથી મહાવરો કરો.' };
     if (code === 'not-allowed' || code === 'service-not-allowed') {
       return {
         toSelfCheck: true,
@@ -452,6 +452,8 @@ export function renderLessonPlayer(
       onStartQuiz();
     });
   }
+
+  if (iosHomeApp && micSupported) setTimeout(warmUpHomeScreenMic, 1500);
 
   const unsubscribeVoices = tts.subscribeVoices(() => {
     if (!isListening) {

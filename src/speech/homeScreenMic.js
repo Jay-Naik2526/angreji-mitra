@@ -5,6 +5,20 @@ export function supportsHomeScreenMic() {
     window.AudioContext && window.OfflineAudioContext && window.Worker);
 }
 
+/**
+ * Quietly download and load the speech model in the background so the first
+ * phrase she speaks is not slow. Safe to call many times.
+ */
+export function warmUpHomeScreenMic() {
+  if (!supportsHomeScreenMic() || navigator.onLine === false) return;
+  try {
+    worker ||= new Worker(new URL('./transcribe.worker.js', import.meta.url), { type: 'module' });
+    worker.postMessage({ type: 'warm' });
+  } catch {
+    // Warm-up is optional.
+  }
+}
+
 export function startHomeScreenMic({ onAudioStart, onProcessing, onResult, onError, onEnd }) {
   let stream;
   let context;

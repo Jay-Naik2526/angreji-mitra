@@ -14,7 +14,21 @@ export default defineConfig({
         'icons/apple-touch-icon.png',
       ],
       workbox: {
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2,json}'],
+        globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
+        globIgnores: ['models/**', 'ort/**'],
+        maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
+        // Speech model: fetched from our own server the first time, then kept for offline use.
+        runtimeCaching: [
+          {
+            urlPattern: ({ url }) => url.pathname.startsWith('/models/') || url.pathname.startsWith('/ort/'),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'speech-model-v1',
+              cacheableResponse: { statuses: [0, 200] },
+              expiration: { maxEntries: 20 },
+            },
+          },
+        ],
       },
       manifest: {
         name: 'અંગ્રેજી મિત્ર',
