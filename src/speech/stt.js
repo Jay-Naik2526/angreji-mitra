@@ -95,6 +95,7 @@ export function startRecognition({
   maxAlternatives = 3,
   timeoutMs = 10000,
   silenceMs = 1100,
+  startDelayMs = 200,
   shouldAutoFinish,
   onAudioStart,
   onInterim,
@@ -118,6 +119,7 @@ export function startRecognition({
   let hasError = false;
   let latestInterim = '';
   let retriedFallbackLang = false;
+  let retriedAborted = false;
   let recognition = null;
   let maxTimer = null;
   let finishTimer = null;
@@ -158,6 +160,7 @@ export function startRecognition({
   }
 
   function startSession(activeLang) {
+    if (aborted) return;
     try {
       recognition = new RecognitionCtor();
       recognition.lang = activeLang;
@@ -235,6 +238,14 @@ export function startRecognition({
           return;
         }
 
+        // iPhones sometimes cancel a start that follows audio playback: retry once.
+        if ((code === 'aborted' || code === 'audio-capture') && !hasFinalResult && !retriedAborted) {
+          retriedAborted = true;
+          clearTimers();
+          setTimeout(() => startSession(activeLang), 400);
+          return;
+        }
+
         if (hasFinalResult || hasError) return;
         hasError = true;
         clearTimers();
@@ -295,7 +306,9 @@ export function startRecognition({
     }
   }
 
-  startSession(lang);
+  // Give the phone a moment to release the speaker before the mic opens.
+  if (startDelayMs > 0) setTimeout(() => startSession(lang), startDelayMs);
+  else startSession(lang);
 
   return {
     finish,

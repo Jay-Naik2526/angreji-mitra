@@ -62,7 +62,8 @@ describe('speech recognition wrapper (stt)', () => {
 
     const onResult = vi.fn();
     const onInterim = vi.fn();
-    startRecognition({ onInterim, onResult });
+    startRecognition({
+      startDelayMs: 0, onInterim, onResult });
 
     const rec = instances[0];
     expect(rec.lang).toBe('en-IN');
@@ -84,7 +85,8 @@ describe('speech recognition wrapper (stt)', () => {
     const onResult = vi.fn();
     const onEnd = vi.fn();
 
-    const session = startRecognition({ onResult, onEnd });
+    const session = startRecognition({
+      startDelayMs: 0, onResult, onEnd });
     const rec = instances[0];
 
     const interimItem = Object.assign([{ transcript: 'good morning' }], { isFinal: false });
@@ -105,7 +107,8 @@ describe('speech recognition wrapper (stt)', () => {
     const onError = vi.fn();
     const onEnd = vi.fn();
 
-    const session = startRecognition({ onResult, onError, onEnd });
+    const session = startRecognition({
+      startDelayMs: 0, onResult, onError, onEnd });
     const rec = instances[0];
 
     session.abort();
@@ -123,7 +126,8 @@ describe('speech recognition wrapper (stt)', () => {
     const onError = vi.fn();
     const onResult = vi.fn();
 
-    startRecognition({ lang: 'en-IN', onError, onResult });
+    startRecognition({
+      startDelayMs: 0, lang: 'en-IN', onError, onResult });
     expect(instances.length).toBe(1);
     expect(instances[0].lang).toBe('en-IN');
 
@@ -141,7 +145,8 @@ describe('speech recognition wrapper (stt)', () => {
     const instances = createMockRecognitionEnv();
     const onEnd = vi.fn();
 
-    startRecognition({ onEnd });
+    startRecognition({
+      startDelayMs: 0, onEnd });
     instances[0].emitEnd();
     expect(onEnd).toHaveBeenCalledWith({ gotResult: false });
   });
@@ -150,7 +155,8 @@ describe('speech recognition wrapper (stt)', () => {
     createMockRecognitionEnv({ isSecureContext: false });
     const onError = vi.fn();
 
-    startRecognition({ onError });
+    startRecognition({
+      startDelayMs: 0, onError });
     expect(onError).toHaveBeenCalledWith('insecure-context');
   });
 });
