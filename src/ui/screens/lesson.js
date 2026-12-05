@@ -1,4 +1,4 @@
-import { matchSpeech } from '../../speech/matcher.js';
+import { isCompleteMatch, matchSpeech } from '../../speech/matcher.js';
 import { isSpeechRecognitionSupported, startRecognition } from '../../speech/stt.js';
 import { escapeHtml } from '../escape.js';
 import { icon } from '../icons.js';
@@ -44,14 +44,14 @@ export function renderLessonPlayer(
 
   function micButtonLabel() {
     if (micStage === 'processing') return 'તપાસી રહ્યા છીએ...';
-    if (micStage === 'listening') return 'સાંભળું છું... પૂરું થયે દબાવો';
-    if (micStage === 'starting') return 'માઇક શરૂ થઈ રહ્યું છે...';
+    if (micStage === 'listening') return 'સાંભળું છું... બોલો';
+    if (micStage === 'starting') return 'માઇક તૈયાર થાય છે, એક ક્ષણ...';
     return 'માઇકથી બોલો';
   }
 
   function micStatusText() {
-    if (micStage === 'starting') return 'માઇક ચાલુ થઈ રહ્યું છે...';
-    if (micStage === 'listening') return 'હવે અંગ્રેજીમાં બોલો. પૂરું થાય એટલે ઉપરનું બટન દબાવો.';
+    if (micStage === 'starting') return 'માઇક તૈયાર થાય છે. "હવે બોલો" દેખાય પછી બોલવાનું શરૂ કરો.';
+    if (micStage === 'listening') return 'હવે બોલો. વાક્ય પૂરું થતાં જ આપમેળે અટકી જશે.';
     if (micStage === 'processing') return 'તમારો અવાજ તપાસી રહ્યા છીએ...';
     return '';
   }
@@ -250,6 +250,7 @@ export function renderLessonPlayer(
       lang: 'en-IN',
       maxAlternatives: 3,
       timeoutMs: 10000,
+      shouldAutoFinish: (text) => isCompleteMatch(phrase.en, text),
       onAudioStart() {
         if (sessionId !== micSessionId || !isListening) return;
         micStage = 'listening';

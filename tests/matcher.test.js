@@ -50,3 +50,17 @@ describe('speech matcher', () => {
     expect(matchSpeech('Hello.', ['   ']).matched).toBe(false);
   });
 });
+
+import { isCompleteMatch } from '../src/speech/matcher.js';
+
+describe('isCompleteMatch (auto-stop)', () => {
+  it('waits until every word has been heard', () => {
+    expect(isCompleteMatch('I am fine, thank you.', 'I am fine thank')).toBe(false);
+    expect(isCompleteMatch('I am fine, thank you.', 'I am fine thank you')).toBe(true);
+  });
+
+  it('forgives small accent errors', () => {
+    expect(isCompleteMatch('Good morning.', 'good mornin')).toBe(true);
+    expect(isCompleteMatch('How are you?', 'how are')).toBe(false);
+  });
+});

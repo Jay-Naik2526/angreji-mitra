@@ -168,3 +168,23 @@ export function matchSpeech(targetPhrase, alternatives) {
 
   return { matched: false, bestTranscript };
 }
+
+/**
+ * True once every word of the target phrase has been heard (used to stop the mic
+ * the moment the learner finishes the sentence, without waiting for silence).
+ * @param {string} targetPhrase
+ * @param {string} spoken
+ * @returns {boolean}
+ */
+export function isCompleteMatch(targetPhrase, spoken) {
+  const targetTokens = normalizePhrase(targetPhrase).split(' ').filter(Boolean);
+  const spokenTokens = normalizePhrase(spoken).split(' ').filter(Boolean);
+  if (targetTokens.length === 0 || spokenTokens.length < targetTokens.length) return false;
+  const used = new Set();
+  for (const token of targetTokens) {
+    const idx = spokenTokens.findIndex((w, i) => !used.has(i) && areTokensClose(token, w));
+    if (idx === -1) return false;
+    used.add(idx);
+  }
+  return true;
+}

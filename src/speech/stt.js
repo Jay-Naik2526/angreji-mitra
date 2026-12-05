@@ -79,6 +79,8 @@ export function startRecognition({
   lang = 'en-IN',
   maxAlternatives = 3,
   timeoutMs = 10000,
+  silenceMs = 1100,
+  shouldAutoFinish,
   onAudioStart,
   onInterim,
   onResult,
@@ -104,8 +106,13 @@ export function startRecognition({
   let recognition = null;
   let maxTimer = null;
   let finishTimer = null;
+  let idleTimer = null;
 
   function clearTimers() {
+    if (idleTimer !== null) {
+      clearTimeout(idleTimer);
+      idleTimer = null;
+    }
     if (maxTimer !== null) {
       clearTimeout(maxTimer);
       maxTimer = null;
@@ -158,6 +165,29 @@ export function startRecognition({
           if (typeof onInterim === 'function') {
             onInterim(interim);
           }
+        }
+
+        // Stop as soon as the whole target sentence has been heard.
+        if (
+          latestInterim &&
+          typeof shouldAutoFinish === 'function' &&
+          shouldAutoFinish(latestInterim)
+        ) {
+          hasFinalResult = true;
+          clearTimers();
+          try {
+            recognition.stop();
+          } catch {
+            // Ignore: the session may already be closing.
+          }
+          if (typeof onResult === 'function') onResult([latestInterim]);
+          return;
+        }
+
+        // Otherwise stop shortly after the learner goes quiet.
+        if (idleTimer !== null) clearTimeout(idleTimer);
+        if (latestInterim && silenceMs > 0) {
+          idleTimer = setTimeout(() => finish(), silenceMs);
         }
 
         const finalAlts = extractFinalAlternatives(event.results, maxAlternatives);
