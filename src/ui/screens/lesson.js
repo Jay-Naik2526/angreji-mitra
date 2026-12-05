@@ -250,7 +250,8 @@ export function renderLessonPlayer(
     activeRecognition = startRecognition({
       lang: 'en-IN',
       maxAlternatives: 3,
-      timeoutMs: 10000,
+      timeoutMs: 15000,
+      keepAlive: true,
       shouldAutoFinish: (text) => isCompleteMatch(phrase.en, text),
       onAudioStart() {
         if (sessionId !== micSessionId || !isListening) return;

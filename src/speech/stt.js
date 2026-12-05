@@ -93,8 +93,9 @@ function extractFinalAlternatives(results, maxAlternatives) {
 export function startRecognition({
   lang = 'en-IN',
   maxAlternatives = 3,
-  timeoutMs = 10000,
-  silenceMs = 1100,
+  timeoutMs = 15000,
+  silenceMs = 2600,
+  keepAlive = false,
   startDelayMs = 200,
   shouldAutoFinish,
   onAudioStart,
@@ -120,6 +121,8 @@ export function startRecognition({
   let latestInterim = '';
   let retriedFallbackLang = false;
   let retriedAborted = false;
+  let finishing = false;
+  let restarts = 0;
   let recognition = null;
   let maxTimer = null;
   let finishTimer = null;
@@ -165,7 +168,8 @@ export function startRecognition({
       recognition = new RecognitionCtor();
       recognition.lang = activeLang;
       recognition.interimResults = true;
-      recognition.continuous = false;
+      // Keep listening through pauses; we decide when to stop.
+      recognition.continuous = keepAlive;
       recognition.maxAlternatives = maxAlternatives;
 
       recognition.onaudiostart = () => {
@@ -202,20 +206,26 @@ export function startRecognition({
           return;
         }
 
-        // Otherwise stop shortly after the learner goes quiet.
+        // Otherwise stop once the learner has been quiet for a while.
         if (idleTimer !== null) clearTimeout(idleTimer);
-        if (latestInterim && silenceMs > 0) {
+        if (keepAlive && latestInterim && silenceMs > 0) {
           idleTimer = setTimeout(() => finish(), silenceMs);
         }
 
         const finalAlts = extractFinalAlternatives(event.results, maxAlternatives);
-        if (finalAlts.length > 0) {
+        // In keep-alive mode a pause is not the end: only a complete sentence is.
+        const acceptFinal =
+          finalAlts.length > 0 &&
+          (!keepAlive || typeof shouldAutoFinish !== 'function' || finalAlts.some((t) => shouldAutoFinish(t)));
+        if (acceptFinal) {
           hasFinalResult = true;
           clearTimers();
           if (typeof onResult === 'function') {
             onResult(finalAlts);
           }
         }
+
+
       };
 
       recognition.onnomatch = () => {
@@ -255,12 +265,22 @@ export function startRecognition({
       };
 
       recognition.onend = () => {
+        if (aborted || hasError || hasFinalResult) {
+          clearTimers();
+          return;
+        }
+        // The browser can close the mic by itself (a pause, a short glitch).
+        // Reopen it instead of giving up, unless we asked it to stop.
+        if (keepAlive && !finishing && restarts < 4) {
+          restarts += 1;
+          setTimeout(() => startSession(activeLang), 150);
+          return;
+        }
         clearTimers();
-        if (aborted || hasError || hasFinalResult) return;
         finalizeFromInterimOrEnd();
       };
 
-      if (timeoutMs > 0) {
+      if (timeoutMs > 0 && maxTimer === null) {
         maxTimer = setTimeout(() => {
           finish();
         }, timeoutMs);
@@ -276,6 +296,7 @@ export function startRecognition({
 
   function finish() {
     if (aborted || hasFinalResult || hasError || !recognition) return;
+    finishing = true;
     if (maxTimer !== null) {
       clearTimeout(maxTimer);
       maxTimer = null;
