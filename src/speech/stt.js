@@ -12,8 +12,7 @@ export function isSpeechRecognitionSupported() {
 }
 
 /**
- * iPhone/iPad apps added to the Home Screen run in a mode where Safari's speech
- * recognition is blocked. It still works in a normal Safari tab.
+ * Identify iPhone/iPad Home Screen sessions for on-device speech practice.
  * @returns {boolean}
  */
 export function isIosHomeScreenApp() {

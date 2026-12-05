@@ -1,3 +1,4 @@
+import { startHomeScreenMic, supportsHomeScreenMic } from '../../speech/homeScreenMic.js';
 import { isCompleteMatch, matchSpeech } from '../../speech/matcher.js';
 import { isIosHomeScreenApp, isSpeechRecognitionSupported, startRecognition } from '../../speech/stt.js';
 import { escapeHtml } from '../escape.js';
@@ -15,8 +16,8 @@ export function renderLessonPlayer(
   let interimText = '';
   let showDisclosure = false;
   const iosHomeApp = isIosHomeScreenApp();
-  const micSupported = iosHomeApp || isSpeechRecognitionSupported();
-  let dictationDraft = '';
+  const micSupported = iosHomeApp ? supportsHomeScreenMic() : isSpeechRecognitionSupported();
+  let loadingModel = false;
   let forceSelfCheck = !micSupported;
   let activeRecognition = null;
   let micSessionId = 0;
@@ -54,6 +55,7 @@ export function renderLessonPlayer(
   function micStatusText() {
     if (micStage === 'starting') return 'માઇક તૈયાર થાય છે. "હવે બોલો" દેખાય પછી બોલવાનું શરૂ કરો.';
     if (micStage === 'listening') return 'હવે બોલો. વાક્ય પૂરું થતાં જ આપમેળે અટકી જશે.';
+    if (micStage === 'processing' && loadingModel) return 'પહેલી વાર બોલવાની સુવિધા ડાઉનલોડ થાય છે. થોડી વાર રાહ જુઓ.';
     if (micStage === 'processing') return 'તમારો અવાજ તપાસી રહ્યા છીએ...';
     return '';
   }
@@ -85,13 +87,6 @@ export function renderLessonPlayer(
               : ''
           }
         </div>`
-      : iosHomeApp
-      ? `<form class="stack-sm" data-dictation>
-          <label for="spoken-answer">નીચેની ખાલી જગ્યામાં ટૅપ કરો. અંગ્રેજી કીબોર્ડ પસંદ કરો અને કીબોર્ડ પરનું માઇક દબાવીને વાક્ય બોલો.</label>
-          <input id="spoken-answer" class="dictation-answer" lang="en" type="text" value="${escapeHtml(dictationDraft)}" autocomplete="off" required>
-          <button type="submit" class="btn btn-primary btn-block">જવાબ તપાસો</button>
-          <button type="button" class="btn btn-ghost btn-block" data-action="skip-mic">જાતે તપાસીશ, માઇક નહીં</button>
-        </form>`
       : `<div class="stack-sm">
           <button type="button" class="btn ${isListening ? 'btn-secondary' : 'btn-primary'} btn-block" data-action="mic-practice" ${micStage === 'processing' ? 'disabled' : ''}>
             ${icon(isListening ? 'stop' : 'mic', { size: 22, fill: isListening })}
@@ -196,6 +191,7 @@ export function renderLessonPlayer(
   }
 
   function mapMicErrorMessage(code) {
+    if (code === 'model-unavailable') return { toSelfCheck: false, text: 'અવાજ તપાસી શકાયો નહીં. ઇન્ટરનેટ જોડાયેલું હોય ત્યારે ફરી માઇક દબાવો.' };
     if (code === 'not-allowed' || code === 'service-not-allowed') {
       return {
         toSelfCheck: true,
@@ -274,7 +270,15 @@ export function renderLessonPlayer(
     speakingFeedback = null;
     render();
 
-    activeRecognition = startRecognition({
+    loadingModel = false;
+    const start = iosHomeApp ? startHomeScreenMic : startRecognition;
+    activeRecognition = start({
+      onProcessing(loading = false) {
+        if (sessionId !== micSessionId) return;
+        loadingModel = loading;
+        micStage = 'processing';
+        render();
+      },
       lang: 'en-IN',
       maxAlternatives: 3,
       timeoutMs: 15000,
@@ -331,16 +335,14 @@ export function renderLessonPlayer(
     });
   }
 
-  function bindEvents(phrase) {
-    const answer = container.querySelector('#spoken-answer');
-    answer?.addEventListener('focus', () => tts.stop());
-    answer?.addEventListener('input', () => { dictationDraft = answer.value; });
-    container.querySelector('[data-dictation]')?.addEventListener('submit', (event) => {
-      event.preventDefault();
-      const transcript = answer.value.trim();
-      if (transcript) checkAnswer(phrase, [transcript]);
-    });
+  function stopMicForPlayback() {
+    if (isListening) {
+      abortActiveRecognition();
+      render();
+    }
+  }
 
+  function bindEvents(phrase) {
     container.querySelector('[data-action="back"]')?.addEventListener('click', () => {
       abortActiveRecognition();
       tts.stop();
@@ -349,14 +351,14 @@ export function renderLessonPlayer(
 
     container.querySelectorAll('[data-action="speak-en"]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        if (isListening) abortActiveRecognition();
+        stopMicForPlayback();
         const currentSettings = store.getState().settings;
         tts.speakEnglish(phrase.en, currentSettings.ttsRate);
       });
     });
 
     container.querySelector('[data-action="speak-gu"]')?.addEventListener('click', () => {
-      if (isListening) abortActiveRecognition();
+      stopMicForPlayback();
       tts.speakGujarati(phrase.gu);
     });
 
@@ -385,7 +387,7 @@ export function renderLessonPlayer(
         }
         return;
       }
-      if (!store.getState().meta.micDisclosureAccepted) {
+      if (!iosHomeApp && !store.getState().meta.micDisclosureAccepted) {
         showDisclosure = true;
         render();
         return;
@@ -427,7 +429,6 @@ export function renderLessonPlayer(
         abortActiveRecognition();
         tts.stop();
         currentIndex -= 1;
-        dictationDraft = '';
         speakingFeedback = null;
         showDisclosure = false;
         render();
@@ -439,7 +440,6 @@ export function renderLessonPlayer(
         abortActiveRecognition();
         tts.stop();
         currentIndex += 1;
-        dictationDraft = '';
         speakingFeedback = null;
         showDisclosure = false;
         render();
@@ -454,7 +454,7 @@ export function renderLessonPlayer(
   }
 
   const unsubscribeVoices = tts.subscribeVoices(() => {
-    if (!isListening && !container.querySelector('#spoken-answer:focus')) {
+    if (!isListening) {
       render();
     }
   });
