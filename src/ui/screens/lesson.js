@@ -15,7 +15,8 @@ export function renderLessonPlayer(
   let interimText = '';
   let showDisclosure = false;
   const iosHomeApp = isIosHomeScreenApp();
-  let micSupported = isSpeechRecognitionSupported();
+  const micSupported = iosHomeApp || isSpeechRecognitionSupported();
+  let dictationDraft = '';
   let forceSelfCheck = !micSupported;
   let activeRecognition = null;
   let micSessionId = 0;
@@ -84,6 +85,13 @@ export function renderLessonPlayer(
               : ''
           }
         </div>`
+      : iosHomeApp
+      ? `<form class="stack-sm" data-dictation>
+          <label for="spoken-answer">નીચેની ખાલી જગ્યામાં ટૅપ કરો. અંગ્રેજી કીબોર્ડ પસંદ કરો અને કીબોર્ડ પરનું માઇક દબાવીને વાક્ય બોલો.</label>
+          <input id="spoken-answer" class="dictation-answer" lang="en" type="text" value="${escapeHtml(dictationDraft)}" autocomplete="off" required>
+          <button type="submit" class="btn btn-primary btn-block">જવાબ તપાસો</button>
+          <button type="button" class="btn btn-ghost btn-block" data-action="skip-mic">જાતે તપાસીશ, માઇક નહીં</button>
+        </form>`
       : `<div class="stack-sm">
           <button type="button" class="btn ${isListening ? 'btn-secondary' : 'btn-primary'} btn-block" data-action="mic-practice" ${micStage === 'processing' ? 'disabled' : ''}>
             ${icon(isListening ? 'stop' : 'mic', { size: 22, fill: isListening })}
@@ -237,6 +245,25 @@ export function renderLessonPlayer(
     };
   }
 
+  function checkAnswer(phrase, transcripts) {
+    const result = matchSpeech(phrase.en, transcripts);
+    if (result.matched) {
+      speakingFeedback = {
+        kind: 'success',
+        text: 'શાબાશ, સરસ બોલ્યા',
+        heard: result.bestTranscript,
+      };
+      store.recordPracticeActivity();
+    } else {
+      speakingFeedback = {
+        kind: 'gentle',
+        text: 'ફરી પ્રયત્ન કરીએ. પહેલા સાંભળો અને ધીમેથી બોલો.',
+        heard: result.bestTranscript,
+      };
+    }
+    render();
+  }
+
   function startMicCapture(phrase) {
     tts.stop();
     micSessionId += 1;
@@ -269,22 +296,7 @@ export function renderLessonPlayer(
         micStage = 'idle';
         interimText = '';
         activeRecognition = null;
-        const result = matchSpeech(phrase.en, transcripts);
-        if (result.matched) {
-          speakingFeedback = {
-            kind: 'success',
-            text: 'શાબાશ, સરસ બોલ્યા',
-            heard: result.bestTranscript,
-          };
-          store.recordPracticeActivity();
-        } else {
-          speakingFeedback = {
-            kind: 'gentle',
-            text: 'ફરી પ્રયત્ન કરીએ. પહેલા સાંભળો અને ધીમેથી બોલો.',
-            heard: result.bestTranscript,
-          };
-        }
-        render();
+        checkAnswer(phrase, transcripts);
       },
       onError(code) {
         if (sessionId !== micSessionId) return;
@@ -293,10 +305,6 @@ export function renderLessonPlayer(
         interimText = '';
         activeRecognition = null;
         const mapped = mapMicErrorMessage(code);
-        if (iosHomeApp && mapped.toSelfCheck !== undefined && code !== 'no-speech') {
-          mapped.text += ' આઇફોનની હોમ સ્ક્રીન એપમાં માઇક ન ચાલે તો Safari બ્રાઉઝરમાં લિંક ખોલો.';
-          mapped.toSelfCheck = true;
-        }
         if (mapped.toSelfCheck) {
           forceSelfCheck = true;
         }
@@ -324,6 +332,15 @@ export function renderLessonPlayer(
   }
 
   function bindEvents(phrase) {
+    const answer = container.querySelector('#spoken-answer');
+    answer?.addEventListener('focus', () => tts.stop());
+    answer?.addEventListener('input', () => { dictationDraft = answer.value; });
+    container.querySelector('[data-dictation]')?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const transcript = answer.value.trim();
+      if (transcript) checkAnswer(phrase, [transcript]);
+    });
+
     container.querySelector('[data-action="back"]')?.addEventListener('click', () => {
       abortActiveRecognition();
       tts.stop();
@@ -410,6 +427,7 @@ export function renderLessonPlayer(
         abortActiveRecognition();
         tts.stop();
         currentIndex -= 1;
+        dictationDraft = '';
         speakingFeedback = null;
         showDisclosure = false;
         render();
@@ -421,6 +439,7 @@ export function renderLessonPlayer(
         abortActiveRecognition();
         tts.stop();
         currentIndex += 1;
+        dictationDraft = '';
         speakingFeedback = null;
         showDisclosure = false;
         render();
@@ -435,7 +454,7 @@ export function renderLessonPlayer(
   }
 
   const unsubscribeVoices = tts.subscribeVoices(() => {
-    if (!isListening) {
+    if (!isListening && !container.querySelector('#spoken-answer:focus')) {
       render();
     }
   });
